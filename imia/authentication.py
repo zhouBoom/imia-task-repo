@@ -143,7 +143,7 @@ class APIKeyAuthenticator(BaseAuthenticator):
         return connection.query_params.get(self.query_param)
 
     def _get_token_from_header(self, connection: HTTPConnection) -> typing.Optional[str]:
-        return connection.headers.get(self.query_param)
+        return connection.headers.get(self.header_name)
 
 
 async def authenticate(
